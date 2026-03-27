@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentalCare Pro - Complete Dental Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #0d5a54;
+            --primary-light: #14b8a6;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f766e 0%, #0d5a54 100%);
+            min-height: 100vh;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+        }
+
+        body.dark-mode .sidebar,
+        body.dark-mode .card,
+        body.dark-mode .form-grid,
+        body.dark-mode .table-container,
+        body.dark-mode .stat-card,
+        body.dark-mode .settings-card,
+        body.dark-mode .modal-content {
+            background: #1f2937;
+            color: #f3f4f6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+            display: none;
+        }
+
+        .container.show {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 28px 20px;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .logo i {
+            font-size: 55px;
+        }
+
+        .logo h2 {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            color: var(--gray);
+            border-radius: 14px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            gap: 12px;
+            width: 100%;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 28px;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-header i {
+            font-size: 48px;
+        }
+
+        .card .number {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .stat-card .amount {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            background: white;
+            padding: 28px;
+            border-radius: 24px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            padding: 16px;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: rgba(15, 118, 110, 0.05);
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-success { background: linear-gradient(135deg, var(--success), #059669); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-info { background: linear-gradient(135deg, var(--info), #2563eb); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            margin: 0 3px;
+        }
+        .edit-btn { background: var(--warning); color: white; }
+        .delete-btn { background: var(--danger); color: white; }
+        .view-btn { background: var(--info); color: white; }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-paid { background: #d1fae5; color: #065f46; }
+        .status-pending { background: #fed7aa; color: #92400e; }
+        .status-partial { background: #fee2e2; color: #dc2626; }
+
+        .settings-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .settings-card h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .setting-item {
+            margin-bottom: 15px;
+        }
+
+        .setting-item label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        .tooth-chart {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin: 20px 0;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .tooth {
+            background: #f3f4f6;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tooth:hover, .tooth.selected {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 32px;
+            border-radius: 28px;
+            width: 650px;
+            max-width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .login-box {
+            background: white;
+            padding: 48px;
+            border-radius: 32px;
+            width: 420px;
+            text-align: center;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 2100;
+            border-left: 4px solid var(--success);
+        }
+
+        .notification.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-cards, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginScreen" class="login-screen">
+        <div class="login-box">
+            <h2 style="color: var(--primary);">🦷 DentalCare Pro</h2>
+            <p style="color: #6b7280; margin-bottom: 30px;">Complete Dental Management System</p>
+            <input type="password" id="loginPassword" placeholder="Enter Password (default: admin123)">
+            <button onclick="attemptLogin()">Access Dashboard</button>
+            <div id="loginError" style="color: #ef4444; margin-top: 15px; display: none;">Incorrect password</div>
+        </div>
+    </div>
+
+    <div id="mainContainer" class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <i>🦷</i>
+                <h2 id="clinicNameDisplay">DentalCare Pro</h2>
+            </div>
+            <button class="nav-link active" onclick="showSection('dashboard')">📊 Dashboard</button>
+            <button class="nav-link" onclick="showSection('patients')">👥 Patients</button>
+            <button class="nav-link" onclick="showSection('appointments')">📅 Appointments</button>
+            <button class="nav-link" onclick="showSection('treatments')">🦷 Treatments</button>
+            <button class="nav-link" onclick="showSection('billing')">💰 Billing</button>
+            <button class="nav-link" onclick="showSection('reports')">📈 Reports</button>
+            <button class="nav-link" onclick="showSection('inventory')">💊 Inventory</button>
+            <button class="nav-link" onclick="showSection('staff')">👨‍⚕️ Staff</button>
+            <button class="nav-link" onclick="showSection('settings')">⚙️ Settings</button>
+        </div>
+
+        <div class="main-content">
+            <!-- Dashboard -->
+            <div id="dashboard" class="section active">
+                <div class="dashboard-cards">
+                    <div class="card" onclick="showSection('patients')"><div class="card-header"><h3>Total Patients</h3><i>👥</i></div><div class="number" id="totalPatients">0</div></div>
+                    <div class="card" onclick="showSection('appointments')"><div class="card-header"><h3>Today's Appointments</h3><i>📅</i></div><div class="number" id="todayAppointments">0</div></div>
+                    <div class="card" onclick="showSection('billing')"><div class="card-header"><h3>Today's Revenue</h3><i>💰</i></div><div class="number" id="todayRevenue">$0</div></div>
+                    <div class="card" onclick="showSection('inventory')"><div class="card-header"><h3>Low Stock Items</h3><i>⚠️</i></div><div class="number" id="lowStockCount">0</div></div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card"><h4>Monthly Revenue</h4><div class="amount" id="monthlyRevenue">$0</div></div>
+                    <div class="stat-card"><h4>Pending Payments</h4><div class="amount" id="pendingTotal">$0</div></div>
+                    <div class="stat-card"><h4>Completed Treatments</h4><div class="amount" id="completedTreatments">0</div></div>
+                    <div class="stat-card"><h4>Collection Rate</h4><div class="amount" id="collectionRate">0%</div></div>
+                </div>
+                <div class="form-grid">
+                    <div class="card"><h3>Recent Patients</h3><div id="recentPatientsList"></div></div>
+                    <div class="card"><h3>Upcoming Appointments</h3><div id="upcomingAppointmentsList"></div></div>
+                </div>
+            </div>
+
+            <!-- Patients Section -->
+            <div id="patients" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">👥 Patient Management</h2>
+                <div class="form-grid">
+                    <input type="hidden" id="patientId">
+                    <div class="form-group"><label>Full Name *</label><input type="text" id="patientName" placeholder="Enter full name"></div>
+                    <div class="form-group"><label>Age *</label><input type="number" id="patientAge" placeholder="Age"></div>
+                    <div class="form-group"><label>Phone *</label><input type="tel" id="patientPhone" placeholder="Phone number"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="patientEmail" placeholder="Email"></div>
+                    <div class="form-group"><label>Address</label><input type="text" id="patientAddress" placeholder="Address"></div>
+                    <div class="form-group"><label>Medical History</label><textarea id="patientMedicalHistory" rows="2" placeholder="Any medical conditions"></textarea></div>
+                </div>
+                <button class="btn btn-primary" onclick="savePatient()">💾 Save Patient</button>
+                <button class="btn btn-info" onclick="clearPatientForm()">🔄 Clear Form</button>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead>
+                        <tbody id="patientsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Appointments Section -->
+            <div id="appointments" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">📅 Appointment Scheduling</h2>
+                <div class="form-grid">
+                    <input type="hidden" id="appointmentId">
+                    <div class="form-group"><label>Patient *</label><select id="appointmentPatient"></select></div>
+                    <div class="form-group"><label>Dentist *</label><select id="appointmentDentist"></select></div>
+                    <div class="form-group"><label>Date *</label><input type="date" id="appointmentDate"></div>
+                    <div class="form-group"><label>Time *</label><input type="time" id="appointmentTime"></div>
+                    <div class="form-group"><label>Service *</label><select id="appointmentService"></select></div>
+                    <div class="form-group"><label>Status</label><select id="appointmentStatus"><option value="Pending">Pending</option><option value="Confirmed">Confirmed</option><option value="Completed">Completed</option></select></div>
+                </div>
+                <button class="btn btn-primary" onclick="saveAppointment()">📅 Book Appointment</button>
+                <button class="btn btn-info" onclick="clearAppointmentForm()">🔄 Clear</button>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Date</th><th>Time</th><th>Patient</th><th>Dentist</th><th>Service</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="appointmentsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Treatments Section -->
+            <div id="treatments" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">🦷 Treatment Records</h2>
+                <div class="form-grid">
+                    <input type="hidden" id="treatmentId">
+                    <div class="form-group"><label>Patient *</label><select id="treatmentPatient"></select></div>
+                    <div class="form-group"><label>Service *</label><select id="treatmentService" onchange="updateTreatmentCost()"></select></div>
+                    <div class="form-group"><label>Tooth Number</label><input type="text" id="treatmentTooth" placeholder="e.g., 18"></div>
+                    <div class="form-group"><label>Diagnosis</label><textarea id="treatmentDiagnosis" rows="2"></textarea></div>
+                    <div class="form-group"><label>Cost ($)</label><input type="number" id="treatmentCost" readonly style="background:#f3f4f6;"></div>
+                    <div class="form-group"><label>Date</label><input type="date" id="treatmentDate"></div>
+                </div>
+                <button class="btn btn-primary" onclick="saveTreatment()">💾 Save Treatment</button>
+                <button class="btn btn-success" onclick="createInvoiceFromTreatment()">💰 Create Invoice</button>
+                <div class="tooth-chart" id="toothChart"></div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Date</th><th>Patient</th><th>Service</th><th>Tooth</th><th>Cost</th><th>Actions</th></tr></thead>
+                        <tbody id="treatmentsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Billing Section -->
+            <div id="billing" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">💰 Billing & Payments</h2>
+                <div class="stats-grid">
+                    <div class="stat-card"><h4>Total Revenue</h4><div class="amount" id="totalRevenueAmount">$0</div></div>
+                    <div class="stat-card"><h4>Total Paid</h4><div class="amount" id="totalPaidAmount">$0</div></div>
+                    <div class="stat-card"><h4>Outstanding Balance</h4><div class="amount" id="totalOutstandingAmount">$0</div></div>
+                </div>
+                <div class="form-grid">
+                    <input type="hidden" id="billingId">
+                    <div class="form-group"><label>Invoice #</label><input type="text" id="invoiceNumber" readonly style="background:#f3f4f6;"></div>
+                    <div class="form-group"><label>Patient *</label><select id="billingPatient" onchange="loadPatientTreatments()"></select></div>
+                    <div class="form-group"><label>Treatment *</label><select id="billingTreatment" onchange="updateBillingAmount()"></select></div>
+                    <div class="form-group"><label>Total Amount ($)</label><input type="number" id="billingAmount" readonly></div>
+                    <div class="form-group"><label>Paid Amount ($)</label><input type="number" id="billingPaidAmount" value="0" onchange="updateBillingRemaining()"></div>
+                    <div class="form-group"><label>Remaining ($)</label><input type="number" id="billingRemaining" readonly></div>
+                    <div class="form-group"><label>Payment Method</label><select id="billingMethod"><option value="Cash">Cash</option><option value="Card">Credit Card</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+                    <div class="form-group"><label>Status</label><select id="billingStatus"><option value="Pending">Pending</option><option value="Partial">Partial</option><option value="Paid">Paid</option></select></div>
+                    <div class="form-group"><label>Date</label><input type="date" id="billingDate"></div>
+                </div>
+                <button class="btn btn-primary" onclick="saveBilling()">💾 Save Invoice</button>
+                <button class="btn btn-success" onclick="markFullyPaid()">✅ Mark Fully Paid</button>
+                <button class="btn btn-info" onclick="printCurrentInvoice()">🖨️ Print Invoice</button>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Invoice #</th><th>Date</th><th>Patient</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="billingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">📊 Financial Reports</h2>
+                <div class="settings-card">
+                    <h3>End of Day Report</h3>
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                        <input type="date" id="balanceSheetDate" style="flex:1; padding: 12px; border-radius: 12px; border: 2px solid var(--border);">
+                        <button class="btn btn-primary" onclick="generateEndOfDayReport()">Generate</button>
+                        <button class="btn btn-success" onclick="closeDay()">Close Day</button>
+                    </div>
+                    <div id="endOfDayReport"></div>
+                </div>
+                <div class="settings-card">
+                    <h3>Monthly Report</h3>
+                    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                        <input type="month" id="monthlyReportMonth" style="flex:1; padding: 12px; border-radius: 12px; border: 2px solid var(--border);">
+                        <button class="btn btn-primary" onclick="generateMonthlyReport()">Generate</button>
+                    </div>
+                    <div id="monthlyReport"></div>
+                </div>
+                <div class="settings-card">
+                    <h3>Data Export</h3>
+                    <button class="btn btn-primary" onclick="exportFullData()">📦 Full Backup</button>
+                    <button class="btn btn-info" onclick="importData()">📂 Restore Backup</button>
+                    <button class="btn btn-danger" onclick="resetSystem()">⚠️ Reset All Data</button>
+                </div>
+            </div>
+
+            <!-- Inventory Section -->
+            <div id="inventory" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">💊 Inventory Management</h2>
+                <div class="form-grid">
+                    <input type="hidden" id="inventoryId">
+                    <div class="form-group"><label>Item Name</label><input type="text" id="inventoryName"></div>
+                    <div class="form-group"><label>Category</label><select id="inventoryCategory"><option>Medicine</option><option>Equipment</option><option>Supply</option></select></div>
+                    <div class="form-group"><label>Quantity</label><input type="number" id="inventoryQuantity"></div>
+                    <div class="form-group"><label>Low Stock Alert</label><input type="number" id="inventoryAlert" value="5"></div>
+                </div>
+                <button class="btn btn-primary" onclick="saveInventory()">➕ Add/Update Item</button>
+                <div id="inventoryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; margin-top: 25px;"></div>
+            </div>
+
+            <!-- Staff Section -->
+            <div id="staff" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">👨‍⚕️ Staff Directory</h2>
+                <div class="form-grid">
+                    <input type="hidden" id="staffId">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="staffName"></div>
+                    <div class="form-group"><label>Role</label><select id="staffRole"><option>Dentist</option><option>Senior Dentist</option><option>Dental Nurse</option><option>Receptionist</option></select></div>
+                    <div class="form-group"><label>Phone</label><input type="tel" id="staffPhone"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="staffEmail"></div>
+                </div>
+                <button class="btn btn-primary" onclick="saveStaff()">➕ Add Staff</button>
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead>
+                        <tbody id="staffTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="section">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">⚙️ System Settings</h2>
+                <div class="settings-card">
+                    <h3>Clinic Information</h3>
+                    <div class="setting-item"><label>Clinic Name</label><input type="text" id="clinicName" value="DentalCare Pro"></div>
+                    <div class="setting-item"><label>Phone</label><input type="text" id="clinicPhone" value="+1 234 567 8900"></div>
+                    <div class="setting-item"><label>Email</label><input type="email" id="clinicEmail" value="info@dentalcare.com"></div>
+                    <div class="setting-item"><label>Address</label><input type="text" id="clinicAddress" value="123 Dental Street"></div>
+                </div>
+                <div class="settings-card">
+                    <h3>Service Prices</h3>
+                    <div id="serviceListContainer"></div>
+                    <div style="margin-top: 15px; display: flex; gap: 10px;">
+                        <input type="text" id="newServiceName" placeholder="New service" style="flex:2; padding: 10px; border-radius: 10px; border: 2px solid var(--border);">
+                        <input type="number" id="newServicePrice" placeholder="Price" style="flex:1; padding: 10px; border-radius: 10px; border: 2px solid var(--border);">
+                        <button class="btn btn-success" onclick="addNewService()">+ Add</button>
+                    </div>
+                </div>
+                <div class="settings-card">
+                    <h3>Security</h3>
+                    <div class="setting-item"><label>System Password</label><input type="password" id="systemPassword" value="admin123"></div>
+                    <div class="setting-item"><label>Currency Symbol</label><select id="currency"><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option></select></div>
+                    <div class="setting-item"><label>Dark Mode</label><input type="checkbox" id="darkMode" onchange="toggleDarkMode()"></div>
+                </div>
+                <button class="btn btn-primary" onclick="saveAllSettings()">💾 Save All Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <div id="invoiceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                <h3>📄 Invoice</h3>
+                <span onclick="closeInvoiceModal()" style="cursor: pointer; font-size: 24px;">&times;</span>
+            </div>
+            <div id="invoiceContent"></div>
+            <button class="btn btn-info" onclick="printInvoiceFromModal()" style="margin-top: 20px;">🖨️ Print Invoice</button>
+        </div>
+    </div>
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p id="confirmMessage"></p>
+            <div style="margin-top: 20px;">
+                <button class="btn btn-danger" id="confirmBtn">Delete</button>
+                <button class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let patients = [];
+        let appointments = [];
+        let treatments = [];
+        let billings = [];
+        let inventory = [];
+        let staff = [];
+        let servicePrices = {
+            'Cleaning': 120,
+            'Filling': 250,
+            'Root Canal': 800,
+            'Extraction': 350,
+            'Crown': 1200,
+            'Braces': 2500,
+            'X-Ray': 150,
+            'Consultation': 80
+        };
+        
+        let settings = {
+            clinicName: 'DentalCare Pro',
+            clinicPhone: '+1 234 567 8900',
+            clinicEmail: 'info@dentalcare.com',
+            clinicAddress: '123 Dental Street',
+            systemPassword: 'admin123',
+            darkMode: false,
+            currency: '$'
+        };
+        
+        let currentDeleteType = null;
+        let currentDeleteId = null;
+
+        function getTodayDate() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function generateId() {
+            return Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function generateInvoiceNo() {
+            return 'INV-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+        }
+
+        function getCurrency() {
+            return settings.currency || '$';
+        }
+
+        function showNotification(msg, isError = false) {
+            let n = document.getElementById('notification');
+            n.textContent = msg;
+            n.style.borderLeftColor = isError ? '#ef4444' : '#10b981';
+            n.classList.add('show');
+            setTimeout(() => n.classList.remove('show'), 3000);
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelectorAll('.nav-link').forEach(l => {
+                if (l.textContent.includes(id === 'dashboard' ? 'Dashboard' : 
+                    id === 'patients' ? 'Patients' :
+                    id === 'appointments' ? 'Appointments' :
+                    id === 'treatments' ? 'Treatments' :
+                    id === 'billing' ? 'Billing' :
+                    id === 'reports' ? 'Reports' :
+                    id === 'inventory' ? 'Inventory' :
+                    id === 'staff' ? 'Staff' : 'Settings')) {
+                    l.classList.add('active');
+                }
+            });
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').classList.remove('active');
+        }
+
+        // Load sample data
+        function loadSampleData() {
+            if (patients.length === 0) {
+                patients.push({
+                    id: generateId(),
+                    name: 'John Doe',
+                    age: 35,
+                    phone: '1234567890',
+                    email: 'john@email.com',
+                    address: '123 Main St',
+                    medicalHistory: 'None'
+                });
+                patients.push({
+                    id: generateId(),
+                    name: 'Jane Smith',
+                    age: 28,
+                    phone: '0987654321',
+                    email: 'jane@email.com',
+                    address: '456 Oak Ave',
+                    medicalHistory: 'None'
+                });
+                
+                staff.push({
+                    id: generateId(),
+                    name: 'Dr. Smith',
+                    role: 'Dentist',
+                    phone: '1111111111',
+                    email: 'dr.smith@clinic.com'
+                });
+                staff.push({
+                    id: generateId(),
+                    name: 'Dr. Williams',
+                    role: 'Orthodontist',
+                    phone: '2222222222',
+                    email: 'dr.williams@clinic.com'
+                });
+                
+                let cleaningId = generateId();
+                treatments.push({
+                    id: cleaningId,
+                    patientId: patients[0].id,
+                    patientName: patients[0].name,
+                    service: 'Cleaning',
+                    cost: 120,
+                    tooth: '18',
+                    diagnosis: 'Regular cleaning',
+                    date: getTodayDate()
+                });
+                
+                billings.push({
+                    id: generateId(),
+                    invoiceNo: generateInvoiceNo(),
+                    patientId: patients[0].id,
+                    patientName: patients[0].name,
+                    treatmentId: cleaningId,
+                    serviceName: 'Cleaning',
+                    amount: 120,
+                    paidAmount: 120,
+                    remaining: 0,
+                    status: 'Paid',
+                    method: 'Cash',
+                    date: getTodayDate()
+                });
+                
+                appointments.push({
+                    id: generateId(),
+                    patientId: patients[0].id,
+                    patientName: patients[0].name,
+                    dentist: 'Dr. Smith',
+                    date: getTodayDate(),
+                    time: '10:00',
+                    service: 'Cleaning',
+                    status: 'Confirmed'
+                });
+                
+                inventory.push({
+                    id: generateId(),
+                    name: 'Lidocaine',
+                    category: 'Medicine',
+                    quantity: 15,
+                    alert: 20
+                });
+            }
+        }
+
+        function loadData() {
+            let savedPatients = localStorage.getItem('patients');
+            let savedAppointments = localStorage.getItem('appointments');
+            let savedTreatments = localStorage.getItem('treatments');
+            let savedBillings = localStorage.getItem('billings');
+            let savedInventory = localStorage.getItem('inventory');
+            let savedStaff = localStorage.getItem('staff');
+            let savedServices = localStorage.getItem('servicePrices');
+            let savedSettings = localStorage.getItem('settings');
+            
+            if (savedPatients) patients = JSON.parse(savedPatients);
+            if (savedAppointments) appointments = JSON.parse(savedAppointments);
+            if (savedTreatments) treatments = JSON.parse(savedTreatments);
+            if (savedBillings) billings = JSON.parse(savedBillings);
+            if (savedInventory) inventory = JSON.parse(savedInventory);
+            if (savedStaff) staff = JSON.parse(savedStaff);
+            if (savedServices) servicePrices = JSON.parse(savedServices);
+            if (savedSettings) settings = { ...settings, ...JSON.parse(savedSettings) };
+            
+            loadSampleData();
+            saveAllData();
+        }
+
+        function saveAllData() {
+            localStorage.setItem('patients', JSON.stringify(patients));
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+            localStorage.setItem('treatments', JSON.stringify(treatments));
+            localStorage.setItem('billings', JSON.stringify(billings));
+            localStorage.setItem('inventory', JSON.stringify(inventory));
+            localStorage.setItem('staff', JSON.stringify(staff));
+            localStorage.setItem('servicePrices', JSON.stringify(servicePrices));
+            localStorage.setItem('settings', JSON.stringify(settings));
+        }
+
+        // Update all dropdowns
+        function updateAllDropdowns() {
+            // Patient dropdowns
+            let patientSelects = ['appointmentPatient', 'treatmentPatient', 'billingPatient'];
+            patientSelects.forEach(id => {
+                let sel = document.getElementById(id);
+                if (sel) {
+                    let html = '<option value="">Select Patient</option>';
+                    patients.forEach(p => {
+                        html += `<option value="${p.id}">${p.name}</option>`;
+                    });
+                    sel.innerHTML = html;
+                }
+            });
+            
+            // Service dropdowns
+            let serviceSelects = ['appointmentService', 'treatmentService'];
+            serviceSelects.forEach(id => {
+                let sel = document.getElementById(id);
+                if (sel) {
+                    let html = '<option value="">Select Service</option>';
+                    Object.entries(servicePrices).forEach(([name, price]) => {
+                        html += `<option value="${name}" data-price="${price}">${name} - ${getCurrency()}${price}</option>`;
+                    });
+                    sel.innerHTML = html;
+                }
+            });
+            
+            // Dentist dropdown
+            let dentistSel = document.getElementById('appointmentDentist');
+            if (dentistSel) {
+                let html = '<option value="">Select Dentist</option>';
+                staff.forEach(s => {
+                    if (s.role.includes('Dentist')) {
+                        html += `<option value="${s.name}">${s.name}</option>`;
+                    }
+                });
+                dentistSel.innerHTML = html;
+            }
+        }
+
+        // Patient CRUD
+        function savePatient() {
+            let id = document.getElementById('patientId').value;
+            let data = {
+                id: id || generateId(),
+                name: document.getElementById('patientName').value,
+                age: document.getElementById('patientAge').value,
+                phone: document.getElementById('patientPhone').value,
+                email: document.getElementById('patientEmail').value,
+                address: document.getElementById('patientAddress').value,
+                medicalHistory: document.getElementById('patientMedicalHistory').value
+            };
+            
+            if (!data.name || !data.phone) {
+                showNotification('Please fill Name and Phone', true);
+                return;
+            }
+            
+            if (id) {
+                patients = patients.map(p => p.id === id ? data : p);
+            } else {
+                patients.push(data);
+            }
+            
+            saveAllData();
+            updatePatientsDisplay();
+            clearPatientForm();
+            updateDashboard();
+            showNotification('Patient saved successfully');
+        }
+
+        function editPatient(id) {
+            let p = patients.find(p => p.id === id);
+            if (p) {
+                document.getElementById('patientId').value = p.id;
+                document.getElementById('patientName').value = p.name;
+                document.getElementById('patientAge').value = p.age;
+                document.getElementById('patientPhone').value = p.phone;
+                document.getElementById('patientEmail').value = p.email || '';
+                document.getElementById('patientAddress').value = p.address || '';
+                document.getElementById('patientMedicalHistory').value = p.medicalHistory || '';
+                showSection('patients');
+            }
+        }
+
+        function clearPatientForm() {
+            document.getElementById('patientId').value = '';
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientAge').value = '';
+            document.getElementById('patientPhone').value = '';
+            document.getElementById('patientEmail').value = '';
+            document.getElementById('patientAddress').value = '';
+            document.getElementById('patientMedicalHistory').value = '';
+        }
+
+        function updatePatientsDisplay() {
+            let html = '';
+            patients.forEach(p => {
+                html += `<tr>
+                    <td>${p.id.substr(0, 6)}</td>
+                    <td>${p.name}</td>
+                    <td>${p.age || '-'}</td>
+                    <td>${p.phone}</td>
+                    <td>${p.email || '-'}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editPatient('${p.id}')">Edit</button>
+                        <button class="action-btn delete-btn" onclick="confirmDelete('patient', '${p.id}')">Del</button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('patientsTableBody').innerHTML = html || '<tr><td colspan="6">No patients found</td></tr>';
+            updateAllDropdowns();
+        }
+
+        // Appointment CRUD
+        function saveAppointment() {
+            let id = document.getElementById('appointmentId').value;
+            let patientId = document.getElementById('appointmentPatient').value;
+            let patient = patients.find(p => p.id === patientId);
+            
+            if (!patient) {
+                showNotification('Please select a patient', true);
+                return;
+            }
+            
+            let data = {
+                id: id || generateId(),
+                patientId: patientId,
+                patientName: patient.name,
+                dentist: document.getElementById('appointmentDentist').value,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                service: document.getElementById('appointmentService').value,
+                status: document.getElementById('appointmentStatus').value
+            };
+            
+            if (!data.dentist || !data.date || !data.time || !data.service) {
+                showNotification('Please fill all fields', true);
+                return;
+            }
+            
+            if (id) {
+                appointments = appointments.map(a => a.id === id ? data : a);
+            } else {
+                appointments.push(data);
+            }
+            
+            saveAllData();
+            updateAppointmentsDisplay();
+            clearAppointmentForm();
+            updateDashboard();
+            showNotification('Appointment saved');
+        }
+
+        function editAppointment(id) {
+            let a = appointments.find(a => a.id === id);
+            if (a) {
+                document.getElementById('appointmentId').value = a.id;
+                document.getElementById('appointmentPatient').value = a.patientId;
+                document.getElementById('appointmentDentist').value = a.dentist;
+                document.getElementById('appointmentDate').value = a.date;
+                document.getElementById('appointmentTime').value = a.time;
+                document.getElementById('appointmentService').value = a.service;
+                document.getElementById('appointmentStatus').value = a.status;
+                showSection('appointments');
+            }
+        }
+
+        function clearAppointmentForm() {
+            document.getElementById('appointmentId').value = '';
+            document.getElementById('appointmentPatient').value = '';
+            document.getElementById('appointmentDentist').value = '';
+            document.getElementById('appointmentDate').value = '';
+            document.getElementById('appointmentTime').value = '';
+            document.getElementById('appointmentService').value = '';
+            document.getElementById('appointmentStatus').value = 'Pending';
+        }
+
+        function updateAppointmentsDisplay() {
+            let html = '';
+            appointments.forEach(a => {
+                html += `<tr>
+                    <td>${a.date}</td>
+                    <td>${a.time}</td>
+                    <td>${a.patientName}</td>
+                    <td>${a.dentist}</td>
+                    <td>${a.service || '-'}</td>
+                    <td><span class="status-badge">${a.status}</span></td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editAppointment('${a.id}')">Edit</button>
+                        <button class="action-btn delete-btn" onclick="confirmDelete('appointment', '${a.id}')">Del</button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('appointmentsTableBody').innerHTML = html || '<tr><td colspan="7">No appointments</td></tr>';
+        }
+
+        // Treatment CRUD
+        function updateTreatmentCost() {
+            let sel = document.getElementById('treatmentService');
+            let price = sel.options[sel.selectedIndex]?.getAttribute('data-price');
+            if (price) {
+                document.getElementById('treatmentCost').value = price;
+            } else {
+                document.getElementById('treatmentCost').value = '';
+            }
+        }
+
+        function saveTreatment() {
+            let id = document.getElementById('treatmentId').value;
+            let patientId = document.getElementById('treatmentPatient').value;
+            let patient = patients.find(p => p.id === patientId);
+            
+            if (!patient) {
+                showNotification('Please select a patient', true);
+                return;
+            }
+            
+            let service = document.getElementById('treatmentService').value;
+            let cost = parseFloat(document.getElementById('treatmentCost').value) || servicePrices[service] || 0;
+            
+            let data = {
+                id: id || generateId(),
+                patientId: patientId,
+                patientName: patient.name,
+                service: service,
+                tooth: document.getElementById('treatmentTooth').value,
+                diagnosis: document.getElementById('treatmentDiagnosis').value,
+                cost: cost,
+                date: document.getElementById('treatmentDate').value || getTodayDate()
+            };
+            
+            if (!data.service) {
+                showNotification('Please select a service', true);
+                return;
+            }
+            
+            if (id) {
+                treatments = treatments.map(t => t.id === id ? data : t);
+            } else {
+                treatments.push(data);
+            }
+            
+            saveAllData();
+            updateTreatmentsDisplay();
+            clearTreatmentForm();
+            updateDashboard();
+            showNotification('Treatment saved');
+        }
+
+        function editTreatment(id) {
+            let t = treatments.find(t => t.id === id);
+            if (t) {
+                document.getElementById('treatmentId').value = t.id;
+                document.getElementById('treatmentPatient').value = t.patientId;
+                document.getElementById('treatmentService').value = t.service;
+                document.getElementById('treatmentTooth').value = t.tooth || '';
+                document.getElementById('treatmentDiagnosis').value = t.diagnosis || '';
+                document.getElementById('treatmentCost').value = t.cost;
+                document.getElementById('treatmentDate').value = t.date;
+                showSection('treatments');
+                setTimeout(() => updateTreatmentCost(), 100);
+            }
+        }
+
+        function clearTreatmentForm() {
+            document.getElementById('treatmentId').value = '';
+            document.getElementById('treatmentPatient').value = '';
+            document.getElementById('treatmentService').value = '';
+            document.getElementById('treatmentTooth').value = '';
+            document.getElementById('treatmentDiagnosis').value = '';
+            document.getElementById('treatmentCost').value = '';
+            document.getElementById('treatmentDate').value = '';
+        }
+
+        function updateTreatmentsDisplay() {
+            let html = '';
+            treatments.forEach(t => {
+                html += `<tr>
+                    <td>${t.date}</td>
+                    <td>${t.patientName}</td>
+                    <td>${t.service}</td>
+                    <td>${t.tooth || '-'}</td>
+                    <td>${getCurrency()}${t.cost}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editTreatment('${t.id}')">Edit</button>
+                        <button class="action-btn view-btn" onclick="createInvoiceFromTreatmentId('${t.id}')">Invoice</button>
+                        <button class="action-btn delete-btn" onclick="confirmDelete('treatment', '${t.id}')">Del</button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('treatmentsTableBody').innerHTML = html || '<tr><td colspan="6">No treatments</td></tr>';
+        }
+
+        function createInvoiceFromTreatment() {
+            let id = document.getElementById('treatmentId').value;
+            if (!id) {
+                showNotification('Please save or select a treatment first', true);
+                return;
+            }
+            createInvoiceFromTreatmentId(id);
+        }
+
+        function createInvoiceFromTreatmentId(tid) {
+            let treatment = treatments.find(t => t.id === tid);
+            if (treatment) {
+                showSection('billing');
+                document.getElementById('billingId').value = '';
+                document.getElementById('invoiceNumber').value = generateInvoiceNo();
+                document.getElementById('billingPatient').value = treatment.patientId;
+                loadPatientTreatments();
+                setTimeout(() => {
+                    let opts = document.getElementById('billingTreatment').options;
+                    for (let i = 0; i < opts.length; i++) {
+                        if (opts[i].value === tid) {
+                            opts[i].selected = true;
+                            updateBillingAmount();
+                            break;
+                        }
+                    }
+                }, 100);
+                showNotification('Creating invoice from treatment');
+            }
+        }
+
+        // Billing Functions
+        function loadPatientTreatments() {
+            let pid = document.getElementById('billingPatient').value;
+            let sel = document.getElementById('billingTreatment');
+            if (!pid) {
+                sel.innerHTML = '<option value="">Select Treatment</option>';
+                return;
+            }
+            let patientTreatments = treatments.filter(t => t.patientId === pid);
+            let html = '<option value="">Select Treatment</option>';
+            patientTreatments.forEach(t => {
+                html += `<option value="${t.id}" data-price="${t.cost}">${t.service} - ${getCurrency()}${t.cost} (${t.date})</option>`;
+            });
+            sel.innerHTML = html;
+        }
+
+        function updateBillingAmount() {
+            let sel = document.getElementById('billingTreatment');
+            let price = sel.options[sel.selectedIndex]?.getAttribute('data-price');
+            if (price) {
+                document.getElementById('billingAmount').value = price;
+                updateBillingRemaining();
+            }
+        }
+
+        function updateBillingRemaining() {
+            let total = parseFloat(document.getElementById('billingAmount').value) || 0;
+            let paid = parseFloat(document.getElementById('billingPaidAmount').value) || 0;
+            let remaining = total - paid;
+            document.getElementById('billingRemaining').value = remaining.toFixed(2);
+            let status = document.getElementById('billingStatus');
+            if (paid >= total && total > 0) status.value = 'Paid';
+            else if (paid > 0) status.value = 'Partial';
+            else status.value = 'Pending';
+        }
+
+        function markFullyPaid() {
+            let total = parseFloat(document.getElementById('billingAmount').value) || 0;
+            document.getElementById('billingPaidAmount').value = total;
+            updateBillingRemaining();
+            saveBilling();
+        }
+
+        function saveBilling() {
+            let id = document.getElementById('billingId').value;
+            let patientId = document.getElementById('billingPatient').value;
+            let treatmentId = document.getElementById('billingTreatment').value;
+            let patient = patients.find(p => p.id === patientId);
+            let treatment = treatments.find(t => t.id === treatmentId);
+            
+            if (!patient) {
+                showNotification('Please select a patient', true);
+                return;
+            }
+            
+            let amount = parseFloat(document.getElementById('billingAmount').value);
+            let paid = parseFloat(document.getElementById('billingPaidAmount').value) || 0;
+            
+            if (!amount || amount <= 0) {
+                showNotification('Invalid amount', true);
+                return;
+            }
+            
+            let invoiceNo = document.getElementById('invoiceNumber').value || generateInvoiceNo();
+            
+            let data = {
+                id: id || generateId(),
+                invoiceNo: invoiceNo,
+                patientId: patientId,
+                patientName: patient.name,
+                treatmentId: treatmentId,
+                serviceName: treatment?.service || 'General',
+                amount: amount,
+                paidAmount: paid,
+                remaining: amount - paid,
+                method: document.getElementById('billingMethod').value,
+                status: document.getElementById('billingStatus').value,
+                date: document.getElementById('billingDate').value || getTodayDate()
+            };
+            
+            if (id) {
+                billings = billings.map(b => b.id === id ? data : b);
+            } else {
+                billings.push(data);
+            }
+            
+            saveAllData();
+            updateBillingDisplay();
+            updateBillingSummary();
+            clearBillingForm();
+            updateDashboard();
+            showNotification('Invoice ' + (id ? 'updated' : 'created'));
+        }
+
+        function editBilling(id) {
+            let b = billings.find(b => b.id === id);
+            if (b) {
+                document.getElementById('billingId').value = b.id;
+                document.getElementById('invoiceNumber').value = b.invoiceNo;
+                document.getElementById('billingPatient').value = b.patientId;
+                loadPatientTreatments();
+                setTimeout(() => {
+                    document.getElementById('billingTreatment').value = b.treatmentId;
+                    document.getElementById('billingAmount').value = b.amount;
+                    document.getElementById('billingPaidAmount').value = b.paidAmount;
+                    document.getElementById('billingRemaining').value = b.remaining;
+                    document.getElementById('billingMethod').value = b.method;
+                    document.getElementById('billingStatus').value = b.status;
+                    document.getElementById('billingDate').value = b.date;
+                }, 100);
+                showSection('billing');
+            }
+        }
+
+        function clearBillingForm() {
+            document.getElementById('billingId').value = '';
+            document.getElementById('invoiceNumber').value = generateInvoiceNo();
+            document.getElementById('billingPatient').value = '';
+            document.getElementById('billingTreatment').innerHTML = '<option value="">Select Treatment</option>';
+            document.getElementById('billingAmount').value = '';
+            document.getElementById('billingPaidAmount').value = '0';
+            document.getElementById('billingRemaining').value = '0';
+            document.getElementById('billingMethod').value = 'Cash';
+            document.getElementById('billingStatus').value = 'Pending';
+            document.getElementById('billingDate').value = getTodayDate();
+        }
+
+        function updateBillingDisplay() {
+            let html = '';
+            billings.forEach(b => {
+                let badgeClass = b.status === 'Paid' ? 'status-paid' : (b.status === 'Partial' ? 'status-partial' : 'status-pending');
+                html += `<tr>
+                    <td><strong>${b.invoiceNo}</strong></td>
+                    <td>${b.date}</td>
+                    <td>${b.patientName}</td>
+                    <td>${getCurrency()}${b.amount}</td>
+                    <td>${getCurrency()}${b.paidAmount}</td>
+                    <td>${getCurrency()}${b.remaining}</td>
+                    <td><span class="status-badge ${badgeClass}">${b.status}</span></td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editBilling('${b.id}')">Edit</button>
+                        <button class="action-btn view-btn" onclick="viewInvoice('${b.id}')">View</button>
+                        <button class="action-btn delete-btn" onclick="confirmDelete('billing', '${b.id}')">Del</button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('billingTableBody').innerHTML = html || '<tr><td colspan="8">No invoices found</td></tr>';
+        }
+
+        function updateBillingSummary() {
+            let totalRev = billings.reduce((s, b) => s + (b.paidAmount || 0), 0);
+            let outstanding = billings.filter(b => b.status !== 'Paid').reduce((s, b) => s + (b.remaining || 0), 0);
+            document.getElementById('totalRevenueAmount').textContent = getCurrency() + totalRev.toFixed(2);
+            document.getElementById('totalPaidAmount').textContent = getCurrency() + totalRev.toFixed(2);
+            document.getElementById('totalOutstandingAmount').textContent = getCurrency() + outstanding.toFixed(2);
+        }
+
+        function viewInvoice(id) {
+            let b = billings.find(b => b.id === id);
+            if (!b) return;
+            let html = `
+                <div style="padding: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+                        <div>
+                            <h2 style="color: var(--primary);">${settings.clinicName}</h2>
+                            <p>${settings.clinicAddress}<br>${settings.clinicPhone}</p>
+                        </div>
+                        <div>
+                            <h3>INVOICE</h3>
+                            <p><strong>#${b.invoiceNo}</strong><br>${b.date}</p>
+                        </div>
+                    </div>
+                    <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 12px;">
+                        <strong>Bill To:</strong> ${b.patientName}
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                        <thead><tr style="background: var(--primary); color: white;"><th style="padding: 12px;">Description</th><th style="padding: 12px;">Amount</th></tr></thead>
+                        <tbody><tr><td style="padding: 10px; border: 1px solid #ddd;">${b.serviceName}</td><td style="padding: 10px; border: 1px solid #ddd;">${getCurrency()}${b.amount}</td></tr></tbody>
+                    </table>
+                    <div style="text-align: right; margin-top: 20px;">
+                        <p>Total: ${getCurrency()}${b.amount}</p>
+                        <p>Paid: ${getCurrency()}${b.paidAmount}</p>
+                        <p><strong>Balance: ${getCurrency()}${b.remaining}</strong></p>
+                        <p>Status: ${b.status}</p>
+                    </div>
+                    <div style="margin-top: 30px; text-align: center; color: #666;">
+                        <p>Thank you for choosing ${settings.clinicName}</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('invoiceContent').innerHTML = html;
+            document.getElementById('invoiceModal').classList.add('active');
+        }
+
+        function printCurrentInvoice() {
+            let id = document.getElementById('billingId').value;
+            if (id) {
+                let b = billings.find(b => b.id === id);
+                if (b) viewInvoice(id);
+                else showNotification('Invoice not found', true);
+            } else {
+                showNotification('Save the invoice first', true);
+            }
+        }
+
+        function printInvoiceFromModal() {
+            let content = document.getElementById('invoiceContent').innerHTML;
+            let win = window.open('', '_blank');
+            win.document.write('<html><head><title>Invoice</title><style>body{padding:40px;font-family:Segoe UI;}</style></head><body>' + content + '<script>window.print();<\/script></body></html>');
+            win.document.close();
+        }
+
+        // Reports
+        function generateEndOfDayReport() {
+            let date = document.getElementById('balanceSheetDate').value || getTodayDate();
+            let dayBillings = billings.filter(b => b.date === date);
+            let totalRevenue = dayBillings.reduce((s, b) => s + (b.paidAmount || 0), 0);
+            let html = `
+                <div style="margin-top: 15px;">
+                    <h4>Report for ${date}</h4>
+                    <p><strong>Total Revenue:</strong> ${getCurrency()}${totalRevenue}</p>
+                    <p><strong>Total Invoices:</strong> ${dayBillings.length}</p>
+                    <p><strong>Paid Invoices:</strong> ${dayBillings.filter(b => b.status === 'Paid').length}</p>
+                </div>
+            `;
+            document.getElementById('endOfDayReport').innerHTML = html;
+        }
+
+        function closeDay() {
+            let date = document.getElementById('balanceSheetDate').value || getTodayDate();
+            showNotification(`Day ${date} closed for reporting`, false);
+            generateEndOfDayReport();
+        }
+
+        function generateMonthlyReport() {
+            let month = document.getElementById('monthlyReportMonth').value;
+            if (!month) {
+                showNotification('Select a month', true);
+                return;
+            }
+            let monthBillings = billings.filter(b => b.date && b.date.startsWith(month));
+            let totalRevenue = monthBillings.reduce((s, b) => s + (b.paidAmount || 0), 0);
+            let html = `
+                <div style="margin-top: 15px;">
+                    <h4>Report for ${month}</h4>
+                    <p><strong>Total Revenue:</strong> ${getCurrency()}${totalRevenue}</p>
+                    <p><strong>Total Invoices:</strong> ${monthBillings.length}</p>
+                </div>
+            `;
+            document.getElementById('monthlyReport').innerHTML = html;
+        }
+
+        function exportFullData() {
+            let data = { patients, appointments, treatments, billings, inventory, staff, servicePrices, settings };
+            let a = document.createElement('a');
+            a.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(data, null, 2));
+            a.download = `backup_${getTodayDate()}.json`;
+            a.click();
+            showNotification('Backup exported');
+        }
+
+        function importData() {
+            let input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = e => {
+                let file = e.target.files[0];
+                let reader = new FileReader();
+                reader.onload = ev => {
+                    try {
+                        let data = JSON.parse(ev.target.result);
+                        if (data.patients) patients = data.patients;
+                        if (data.appointments) appointments = data.appointments;
+                        if (data.treatments) treatments = data.treatments;
+                        if (data.billings) billings = data.billings;
+                        if (data.inventory) inventory = data.inventory;
+                        if (data.staff) staff = data.staff;
+                        if (data.servicePrices) servicePrices = data.servicePrices;
+                        if (data.settings) settings = { ...settings, ...data.settings };
+                        saveAllData();
+                        refreshAllDisplays();
+                        showNotification('Data restored successfully');
+                    } catch (err) {
+                        showNotification('Invalid backup file', true);
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        function resetSystem() {
+            if (confirm('⚠️ This will erase ALL data. Are you sure?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // Inventory
+        function saveInventory() {
+            let id = document.getElementById('inventoryId').value;
+            let data = {
+                id: id || generateId(),
+                name: document.getElementById('inventoryName').value,
+                category: document.getElementById('inventoryCategory').value,
+                quantity: parseInt(document.getElementById('inventoryQuantity').value) || 0,
+                alert: parseInt(document.getElementById('inventoryAlert').value) || 5
+            };
+            if (!data.name) {
+                showNotification('Enter item name', true);
+                return;
+            }
+            if (id) {
+                inventory = inventory.map(i => i.id === id ? data : i);
+            } else {
+                inventory.push(data);
+            }
+            saveAllData();
+            updateInventoryDisplay();
+            clearInventoryForm();
+            updateDashboard();
+            showNotification('Inventory saved');
+        }
+
+        function editInventory(id) {
+            let i = inventory.find(i => i.id === id);
+            if (i) {
+                document.getElementById('inventoryId').value = i.id;
+                document.getElementById('inventoryName').value = i.name;
+                document.getElementById('inventoryCategory').value = i.category;
+                document.getElementById('inventoryQuantity').value = i.quantity;
+                document.getElementById('inventoryAlert').value = i.alert;
+                showSection('inventory');
+            }
+        }
+
+        function clearInventoryForm() {
+            document.getElementById('inventoryId').value = '';
+            document.getElementById('inventoryName').value = '';
+            document.getElementById('inventoryQuantity').value = '';
+            document.getElementById('inventoryAlert').value = '5';
+        }
+
+        function updateInventoryDisplay() {
+            let html = '';
+            inventory.forEach(i => {
+                let low = i.alert && i.quantity <= i.alert;
+                html += `<div style="background: white; padding: 15px; border-radius: 12px; border-left: 4px solid ${low ? '#ef4444' : '#0f766e'};">
+                    <h4>${i.name}</h4>
+                    <p>${i.category}</p>
+                    <p>Stock: ${i.quantity}</p>
+                    ${low ? '<span style="color: #ef4444;">⚠️ Low Stock</span>' : ''}
+                    <div style="margin-top: 10px;">
+                        <button class="action-btn edit-btn" onclick="editInventory('${i.id}')">Edit</button>
+                        <button class="action-btn delete-btn" onclick="confirmDelete('inventory', '${i.id}')">Del</button>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('inventoryGrid').innerHTML = html || '<div>No items</div>';
+            let lowCount = inventory.filter(i => i.alert && i.quantity <= i.alert).length;
+            document.getElementById('lowStockCount').textContent = lowCount;
+        }
+
+        // Staff
+        function saveStaff() {
+            let id = document.getElementById('staffId').value;
+            let data = {
+                id: id || generateId(),
+                name: document.getElementById('staffName').value,
+                role: document.getElementById('staffRole').value,
+                phone: document.getElementById('staffPhone').value,
+                email: document.getElementById('staffEmail').value
+            };
+            if (!data.name || !data.role) {
+                showNotification('Fill required fields', true);
+                return;
+            }
+            if (id) {
+                staff = staff.map(s => s.id === id ? data : s);
+            } else {
+                staff.push(data);
+            }
+            saveAllData();
+            updateStaffDisplay();
+            clearStaffForm();
+            updateAllDropdowns();
+            showNotification('Staff saved');
+        }
+
+        function editStaff(id) {
+            let s = staff.find(s => s.id === id);
+            if (s) {
+                document.getElementById('staffId').value = s.id;
+                document.getElementById('staffName').value = s.name;
+                document.getElementById('staffRole').value = s.role;
+                document.getElementById('staffPhone').value = s.phone || '';
+                document.getElementById('staffEmail').value = s.email || '';
+                showSection('staff');
+            }
+        }
+
+        function clearStaffForm() {
+            document.getElementById('staffId').value = '';
+            document.getElementById('staffName').value = '';
+            document.getElementById('staffRole').value = 'Dentist';
+            document.getElementById('staffPhone').value = '';
+            document.getElementById('staffEmail').value = '';
+        }
+
+        function updateStaffDisplay() {
+            let html = '';
+            staff.forEach(s => {
+                html += `<tr>
+                    <td>${s.name}</td>
+                    <td>${s.role}</td>
+                    <td>${s.phone || '-'}</td>
+                    <td>${s.email || '-'}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editStaff('${s.id}')">Edit</button>
+                        <button class="action-btn delete-btn" onclick="confirmDelete('staff', '${s.id}')">Del</button>
+                    </td>
+                </tr>`;
+            });
+            document.getElementById('staffTableBody').innerHTML = html || '<tr><td colspan="5">No staff</td></tr>';
+        }
+
+        // Service Management
+        function renderServiceList() {
+            let container = document.getElementById('serviceListContainer');
+            let html = '';
+            Object.entries(servicePrices).forEach(([name, price]) => {
+                html += `
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px; align-items: center;">
+                        <input type="text" value="${name}" id="service_name_${name.replace(/\s/g, '_')}" style="flex: 2; padding: 8px; border-radius: 8px; border: 1px solid var(--border);">
+                        <input type="number" value="${price}" id="service_price_${name.replace(/\s/g, '_')}" style="flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border);">
+                        <button class="btn btn-info" onclick="updateService('${name}')" style="padding: 6px 12px;">Update</button>
+                        <button class="btn btn-danger" onclick="deleteService('${name}')" style="padding: 6px 12px;">Delete</button>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function updateService(oldName) {
+            let nameKey = oldName.replace(/\s/g, '_');
+            let newName = document.getElementById(`service_name_${nameKey}`).value;
+            let newPrice = parseFloat(document.getElementById(`service_price_${nameKey}`).value);
+            if (!newName || isNaN(newPrice)) {
+                showNotification('Invalid service data', true);
+                return;
+            }
+            if (oldName !== newName) {
+                delete servicePrices[oldName];
+            }
+            servicePrices[newName] = newPrice;
+            saveAllData();
+            renderServiceList();
+            updateAllDropdowns();
+            showNotification(`Service updated`);
+        }
+
+        function addNewService() {
+            let name = document.getElementById('newServiceName').value.trim();
+            let price = parseFloat(document.getElementById('newServicePrice').value);
+            if (!name || isNaN(price)) {
+                showNotification('Enter valid service name and price', true);
+                return;
+            }
+            if (servicePrices[name]) {
+                showNotification('Service already exists', true);
+                return;
+            }
+            servicePrices[name] = price;
+            saveAllData();
+            renderServiceList();
+            updateAllDropdowns();
+            document.getElementById('newServiceName').value = '';
+            document.getElementById('newServicePrice').value = '';
+            showNotification(`Service "${name}" added`);
+        }
+
+        function deleteService(serviceName) {
+            if (confirm(`Delete service "${serviceName}"?`)) {
+                delete servicePrices[serviceName];
+                saveAllData();
+                renderServiceList();
+                updateAllDropdowns();
+                showNotification(`Service deleted`);
+            }
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            document.getElementById('totalPatients').textContent = patients.length;
+            let today = getTodayDate();
+            document.getElementById('todayAppointments').textContent = appointments.filter(a => a.date === today).length;
+            let todayRev = billings.filter(b => b.date === today).reduce((s, b) => s + (b.paidAmount || 0), 0);
+            document.getElementById('todayRevenue').textContent = getCurrency() + todayRev;
+            document.getElementById('completedTreatments').textContent = treatments.length;
+            
+            let currentMonth = new Date().toISOString().substring(0, 7);
+            let monthlyRev = billings.filter(b => b.date && b.date.startsWith(currentMonth)).reduce((s, b) => s + (b.paidAmount || 0), 0);
+            document.getElementById('monthlyRevenue').textContent = getCurrency() + monthlyRev;
+            
+            let pending = billings.filter(b => b.status !== 'Paid').reduce((s, b) => s + (b.remaining || 0), 0);
+            document.getElementById('pendingTotal').textContent = getCurrency() + pending;
+            
+            let totalAmount = billings.reduce((s, b) => s + b.amount, 1);
+            let collection = (billings.reduce((s, b) => s + b.paidAmount, 0) / totalAmount) * 100;
+            document.getElementById('collectionRate').textContent = collection.toFixed(1) + '%';
+            
+            let recentHtml = patients.slice(-3).reverse().map(p => `<div style="padding: 8px 0; border-bottom: 1px solid var(--border);">${p.name}</div>`).join('');
+            document.getElementById('recentPatientsList').innerHTML = recentHtml || '<div>No patients</div>';
+            
+            let upcomingHtml = appointments.filter(a => a.date >= today).slice(0, 3).map(a => `<div style="padding: 8px 0; border-bottom: 1px solid var(--border);">${a.date} ${a.time} - ${a.patientName}</div>`).join('');
+            document.getElementById('upcomingAppointmentsList').innerHTML = upcomingHtml || '<div>No appointments</div>';
+            
+            let lowCount = inventory.filter(i => i.alert && i.quantity <= i.alert).length;
+            document.getElementById('lowStockCount').textContent = lowCount;
+        }
+
+        // Tooth Chart
+        function initializeToothChart() {
+            let teeth = [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28];
+            let html = '';
+            teeth.forEach(t => {
+                html += `<div class="tooth" onclick="selectTooth(this, ${t})">${t}</div>`;
+            });
+            document.getElementById('toothChart').innerHTML = html;
+        }
+
+        function selectTooth(el, tooth) {
+            document.querySelectorAll('.tooth').forEach(t => t.classList.remove('selected'));
+            el.classList.add('selected');
+            document.getElementById('treatmentTooth').value = tooth;
+        }
+
+        // Settings
+        function saveAllSettings() {
+            settings.clinicName = document.getElementById('clinicName').value;
+            settings.clinicPhone = document.getElementById('clinicPhone').value;
+            settings.clinicEmail = document.getElementById('clinicEmail').value;
+            settings.clinicAddress = document.getElementById('clinicAddress').value;
+            settings.systemPassword = document.getElementById('systemPassword').value;
+            settings.currency = document.getElementById('currency').value;
+            settings.darkMode = document.getElementById('darkMode').checked;
+            saveAllData();
+            document.getElementById('clinicNameDisplay').textContent = settings.clinicName;
+            if (settings.darkMode) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+            showNotification('Settings saved');
+        }
+
+        function toggleDarkMode() {
+            if (document.getElementById('darkMode').checked) {
+                document.body.classList.add('dark-mode');
+                settings.darkMode = true;
+            } else {
+                document.body.classList.remove('dark-mode');
+                settings.darkMode = false;
+            }
+            saveAllData();
+        }
+
+        // Delete confirmation
+        function confirmDelete(type, id) {
+            currentDeleteType = type;
+            currentDeleteId = id;
+            document.getElementById('confirmMessage').textContent = `Delete this ${type}? This action cannot be undone.`;
+            document.getElementById('confirmBtn').onclick = () => {
+                executeDelete();
+                closeConfirmModal();
+            };
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function executeDelete() {
+            if (currentDeleteType === 'patient') {
+                patients = patients.filter(p => p.id !== currentDeleteId);
+                appointments = appointments.filter(a => a.patientId !== currentDeleteId);
+                treatments = treatments.filter(t => t.patientId !== currentDeleteId);
+                billings = billings.filter(b => b.patientId !== currentDeleteId);
+            } else if (currentDeleteType === 'appointment') {
+                appointments = appointments.filter(a => a.id !== currentDeleteId);
+            } else if (currentDeleteType === 'treatment') {
+                treatments = treatments.filter(t => t.id !== currentDeleteId);
+            } else if (currentDeleteType === 'billing') {
+                billings = billings.filter(b => b.id !== currentDeleteId);
+            } else if (currentDeleteType === 'inventory') {
+                inventory = inventory.filter(i => i.id !== currentDeleteId);
+            } else if (currentDeleteType === 'staff') {
+                staff = staff.filter(s => s.id !== currentDeleteId);
+            }
+            saveAllData();
+            refreshAllDisplays();
+            showNotification(`${currentDeleteType} deleted`);
+        }
+
+        function refreshAllDisplays() {
+            updatePatientsDisplay();
+            updateAppointmentsDisplay();
+            updateTreatmentsDisplay();
+            updateBillingDisplay();
+            updateInventoryDisplay();
+            updateStaffDisplay();
+            updateDashboard();
+            updateAllDropdowns();
+            updateBillingSummary();
+        }
+
+        // Login
+        function attemptLogin() {
+            let pwd = document.getElementById('loginPassword').value;
+            if (pwd === settings.systemPassword) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainContainer').classList.add('show');
+                initializeApp();
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function initializeApp() {
+            loadData();
+            refreshAllDisplays();
+            initializeToothChart();
+            renderServiceList();
+            
+            document.getElementById('clinicName').value = settings.clinicName;
+            document.getElementById('clinicPhone').value = settings.clinicPhone;
+            document.getElementById('clinicEmail').value = settings.clinicEmail;
+            document.getElementById('clinicAddress').value = settings.clinicAddress;
+            document.getElementById('systemPassword').value = settings.systemPassword;
+            document.getElementById('currency').value = settings.currency;
+            document.getElementById('darkMode').checked = settings.darkMode;
+            document.getElementById('clinicNameDisplay').textContent = settings.clinicName;
+            
+            if (settings.darkMode) document.body.classList.add('dark-mode');
+            
+            document.getElementById('invoiceNumber').value = generateInvoiceNo();
+            document.getElementById('billingDate').value = getTodayDate();
+            document.getElementById('balanceSheetDate').value = getTodayDate();
+            document.getElementById('monthlyReportMonth').value = new Date().toISOString().substring(0, 7);
+            
+            generateEndOfDayReport();
+            generateMonthlyReport();
+        }
+
+        // Make functions global
+        window.showSection = showSection;
+        window.savePatient = savePatient;
+        window.editPatient = editPatient;
+        window.clearPatientForm = clearPatientForm;
+        window.saveAppointment = saveAppointment;
+        window.editAppointment = editAppointment;
+        window.clearAppointmentForm = clearAppointmentForm;
+        window.saveTreatment = saveTreatment;
+        window.editTreatment = editTreatment;
+        window.updateTreatmentCost = updateTreatmentCost;
+        window.createInvoiceFromTreatment = createInvoiceFromTreatment;
+        window.createInvoiceFromTreatmentId = createInvoiceFromTreatmentId;
+        window.loadPatientTreatments = loadPatientTreatments;
+        window.updateBillingAmount = updateBillingAmount;
+        window.updateBillingRemaining = updateBillingRemaining;
+        window.markFullyPaid = markFullyPaid;
+        window.saveBilling = saveBilling;
+        window.editBilling = editBilling;
+        window.clearBillingForm = clearBillingForm;
+        window.viewInvoice = viewInvoice;
+        window.printCurrentInvoice = printCurrentInvoice;
+        window.printInvoiceFromModal = printInvoiceFromModal;
+        window.generateEndOfDayReport = generateEndOfDayReport;
+        window.closeDay = closeDay;
+        window.generateMonthlyReport = generateMonthlyReport;
+        window.exportFullData = exportFullData;
+        window.importData = importData;
+        window.resetSystem = resetSystem;
+        window.saveInventory = saveInventory;
+        window.editInventory = editInventory;
+        window.clearInventoryForm = clearInventoryForm;
+        window.saveStaff = saveStaff;
+        window.editStaff = editStaff;
+        window.clearStaffForm = clearStaffForm;
+        window.updateService = updateService;
+        window.addNewService = addNewService;
+        window.deleteService = deleteService;
+        window.saveAllSettings = saveAllSettings;
+        window.toggleDarkMode = toggleDarkMode;
+        window.confirmDelete = confirmDelete;
+        window.closeConfirmModal = closeConfirmModal;
+        window.closeInvoiceModal = closeInvoiceModal;
+        window.selectTooth = selectTooth;
+        window.attemptLogin = attemptLogin;
+    </script>
+</body>
+</html>
